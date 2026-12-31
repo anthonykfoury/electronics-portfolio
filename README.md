@@ -23,6 +23,8 @@ Tools: Cadence Virtuoso, Spectre, Assura (generic 45 nm kit, 1.8 V devices), Pyt
 - Layout: 142 devices with common-centroid matching, 158 um x 136 um. No DRC errors, and LVS matches.
 - Results are schematic-level simulations and do not include layout parasitics.
 
+Files: [design calculation](bandgap-voltage-reference/design) | [Monte Carlo setup, data, and plot](bandgap-voltage-reference/monte-carlo)
+
 ![Layout](images/bandgap-layout.png)
 
 ![Core schematic](images/bandgap-core-schematic.png)
@@ -48,6 +50,8 @@ Tools: Cadence Virtuoso (45 nm)
 - Write delay: 60 ps for a 1 and 100 ps for a 0.
 - Read delay: 160 ps rising and 62 ps falling. Precharge rise time: 31.25 ps.
 - Area: 23.555 um x 22.145 um = 521.6 um².
+
+Files: [Cadence library](16-bit-sram/cadence-library) with schematics, layouts, and simulation setups. Opening it needs Cadence Virtuoso and the gpdk045 kit.
 
 ![Labeled SRAM layout](images/sram-layout.png)
 
@@ -81,3 +85,5 @@ Tools: CUDA, NVIDIA L4, HiPerGator
 - Two GPUs ran 1.87x faster than one at 16,000,000 shapes.
 - Every kernel was checked against a reference with zero mismatched violations.
 - My part: analyzed the performance and the bottleneck behind the speedup, and wrote the report.
+
+Files: [CUDA code, scripts, and timing results](gpu-layout-spacing-check). The code was written by my teammates.
