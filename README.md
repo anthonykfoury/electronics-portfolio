@@ -13,7 +13,7 @@ Electrical Engineering, University of Florida, May 2027
 
 December 2026 | Independent project
 
-Tools: Cadence Virtuoso, Spectre, Assura (generic 45 nm kit, 1.8 V devices), Python, SKILL
+Tools: Cadence Virtuoso, Spectre, Assura (generic 45 nm kit, 1.8 V devices)
 
 - 0.6 V current-mode reference for a 1.62 to 1.98 V supply: PNP core, op-amp, startup circuit, and poly resistors.
 - Typical output 597.9 mV with 21 ppm/°C drift from -40 to 125 °C.
