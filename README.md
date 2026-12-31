@@ -23,7 +23,7 @@ Tools: Cadence Virtuoso, Spectre, Assura (generic 45 nm kit, 1.8 V devices)
 - Layout: 142 devices with common-centroid matching, 158 um x 136 um. No DRC errors, and LVS matches.
 - Results are schematic-level simulations and do not include layout parasitics.
 
-Files: [design calculation](bandgap-voltage-reference/design) | [Monte Carlo setup, data, and plot](bandgap-voltage-reference/monte-carlo)
+Files: [Cadence library](bandgap-voltage-reference/cadence-library) | [design calculation](bandgap-voltage-reference/design) | [Monte Carlo setup, data, and plot](bandgap-voltage-reference/monte-carlo)
 
 ![Layout](images/bandgap-layout.png)
 
