@@ -1,5 +1,0 @@
-// Monte Carlo on the bandgap, as run on 2026-12-31 with the mc model section
-simulator lang=spectre
-mc1 montecarlo variations=all numruns=200 seed=1 donominal=yes savefamilyplots=yes {
-  mctemp dc param=temp start=-40 stop=125 step=5
-}

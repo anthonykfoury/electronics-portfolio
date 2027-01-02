@@ -5,6 +5,7 @@ Electrical Engineering, University of Florida, May 2027
 [anthonykfoury@ufl.edu](mailto:anthonykfoury@ufl.edu) | [LinkedIn](https://www.linkedin.com/in/anthony-kfoury-b43811293/)
 
 - [CMOS Bandgap Voltage Reference](#cmos-bandgap-voltage-reference)
+- [1.2 V Low-Dropout Regulator (LDO)](#12-v-low-dropout-regulator-ldo)
 - [16-bit SRAM](#16-bit-sram)
 - [Solar Car Motor Controller](#solar-car-motor-controller)
 - [Chip Layout Spacing Check on a GPU](#chip-layout-spacing-check-on-a-gpu)
@@ -23,7 +24,7 @@ Tools: Cadence Virtuoso, Spectre, Assura (generic 45 nm kit, 1.8 V devices)
 - Layout: 142 devices with common-centroid matching, 158 um x 136 um. No DRC errors, and LVS matches.
 - Results are schematic-level simulations and do not include layout parasitics.
 
-Files: [Cadence library](bandgap-voltage-reference/cadence-library) | [design calculation](bandgap-voltage-reference/design) | [Monte Carlo setup, data, and plot](bandgap-voltage-reference/monte-carlo)
+Files: [Cadence library](bandgap-voltage-reference/cadence-library) | [Monte Carlo data](bandgap-voltage-reference/monte-carlo)
 
 ![Layout](images/bandgap-layout.png)
 
@@ -38,6 +39,34 @@ Files: [Cadence library](bandgap-voltage-reference/cadence-library) | [design ca
 ![Monte Carlo, 200 runs](images/bandgap-monte-carlo.png)
 
 ![Supply rejection, typical corner](images/bandgap-supply-rejection.png)
+
+## 1.2 V Low-Dropout Regulator (LDO)
+
+January 2027 | Independent project
+
+Tools: Cadence Virtuoso, Spectre, Assura (generic 45 nm kit, 1.8 V devices)
+
+- 1.2 V, 10 mA regulator for a 1.62 to 1.98 V supply, with a 1 µF output capacitor. It uses my bandgap circuit as its 0.6 V reference.
+- Typical output: 1199.5 mV with no load and 1190.8 mV at 10 mA.
+- 30 process, voltage, and temperature corners, each with no load and at 10 mA: 1189.4 to 1211.8 mV untrimmed, phase margin of at least 90°.
+- 200-run Monte Carlo with the bandgap included: sigma 12.1 mV (1.0%), and 196 of 200 runs stay within 3% of 1.2 V. Most of the spread comes from the bandgap.
+- Supply rejection at 10 mA: -49 dB at 1 kHz in the typical case. It drops to between -38.6 and -43.4 dB at 125 °C, which misses my -45 dB goal.
+- Layout: 116 devices, about 100 um x 114 um, with a common-centroid input pair and wide metal on the 10 mA output transistor. No DRC errors, and LVS matches.
+- Results are schematic-level simulations and do not include layout parasitics.
+
+![Layout](images/ldo-layout.png)
+
+![Schematic, redrawn for readability](images/ldo-schematic.png)
+
+![Output voltage at 30 corners](images/ldo-corners.png)
+
+![Monte Carlo, 200 runs](images/ldo-monte-carlo.png)
+
+![Loop gain and phase at 10 mA, typical corner](images/ldo-loop-stability.png)
+
+![Load step from 0 to 10 mA, typical corner](images/ldo-load-step.png)
+
+![Supply rejection, typical corner](images/ldo-supply-rejection.png)
 
 ## 16-bit SRAM
 
